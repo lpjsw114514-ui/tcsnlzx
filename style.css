@@ -20,10 +20,22 @@ body {
   position: fixed;
   inset: 0;
   z-index: 100;
+  /* 实色兜底：背景图未加载时也不透明，避免透出主页造成双图重叠 */
+  background-color: #140d09;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+
+/* 加载期间主页完全隐藏，等进度结束再淡入 */
+.is-loading .stage,
+.is-loading .backdrop {
+  opacity: 0;
+}
+
+.stage {
+  transition: opacity 0.7s ease;
 }
 
 /* 加载页背景与主页面使用完全相同的亮度和遮罩 */
@@ -116,7 +128,7 @@ body {
   z-index: 0;
   background: url("V3.png") center / cover no-repeat;
   filter: brightness(0.72) saturate(0.9);
-  transition: filter 0.4s ease;
+  transition: filter 0.4s ease, opacity 0.7s ease;
   display: block;
 }
 

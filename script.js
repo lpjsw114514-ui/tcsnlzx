@@ -19,6 +19,8 @@
       requestAnimationFrame(tick);
     } else {
       loading.classList.add('done');
+      // 加载结束才显示主页，避免图片未就绪时出现双图重叠
+      document.body.classList.remove('is-loading');
       setTimeout(() => loading.remove(), 750);
     }
   }
