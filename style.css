@@ -1,0 +1,213 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  background: #140d09;
+  color: #fff;
+}
+
+/* ---------- 加载页 ---------- */
+.loading {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+
+/* 加载页背景与主页面使用完全相同的亮度和遮罩 */
+.loading::before,
+.loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.loading::before {
+  background: url("V3.png") center / cover no-repeat;
+  filter: brightness(0.72) saturate(0.9);
+}
+
+.loading::after {
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.45));
+}
+
+.loading.done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loading-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(7vh);
+}
+
+.loading-logo {
+  width: clamp(120px, 18vw, 200px);
+  height: clamp(120px, 18vw, 200px);
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 22px;
+  box-shadow: 0 0 0 5px rgba(255, 214, 120, 0.45), 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.loading-text {
+  font-size: clamp(16px, 2.2vw, 21px);
+  letter-spacing: 0.08em;
+  color: #fff1c9;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(360px, 76vw);
+}
+
+.progress-track {
+  flex: 1;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 214, 130, 0.35);
+  overflow: hidden;
+}
+
+.progress-bar {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffcf5c, #ff9a2e);
+  box-shadow: 0 0 18px rgba(255, 180, 60, 0.75);
+}
+
+.progress-text {
+  width: 46px;
+  text-align: right;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: #ffd76a;
+}
+
+/* ---------- 主页面背景 ---------- */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: url("V3.png") center / cover no-repeat;
+  filter: brightness(0.72) saturate(0.9);
+  transition: filter 0.4s ease;
+  display: block;
+}
+
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.45));
+}
+
+.backdrop:hover {
+  filter: brightness(0.8) saturate(1);
+}
+
+/* ---------- 中央旋转标志 + 不旋转的牌子 ---------- */
+.stage {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.logo-wrap {
+  position: relative;
+  width: clamp(180px, 24vw, 300px);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+}
+
+.logo-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 205, 80, 0.28), transparent 68%);
+  filter: blur(12px);
+}
+
+.logo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  animation: spin 14s linear infinite;
+  box-shadow:
+    0 0 0 6px rgba(255, 214, 120, 0.35),
+    0 18px 50px rgba(0, 0, 0, 0.6);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* 圆角长方体铭牌：压在图片下缘、文字不旋转 */
+.nameplate {
+  /* 框的尺寸沿用原来的基准，改字号不会撑大 */
+  --base: clamp(26px, 4.2vw, 48px);
+  position: relative;
+  z-index: 2;
+  margin-top: -0.12em;
+  width: calc(10.04 * var(--base) + 4px);
+  height: calc(2.12 * var(--base) + 4px);
+  max-width: 92vw;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background: #fff;
+  border: 2px solid #f0c860;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+  color: #ffcc00;
+  font-size: clamp(30px, 5vw, 56px);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  -webkit-text-stroke: 0.8px rgba(110, 65, 0, 0.55);
+  transform: rotate(0deg);
+}
+
+@media (max-width: 480px) {
+  .loading-content { transform: translateY(4vh); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo { animation-duration: 40s; }
+}
